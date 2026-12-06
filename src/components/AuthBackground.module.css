@@ -18,31 +18,48 @@
 .bottomRight { bottom: 0; right: 0; transform: scale(-1, -1); }
 .bottomLeft { bottom: 0; left: 0; transform: scaleY(-1); }
 
-.blobLight { fill: #edc3a0; opacity: 0.55; }
-.blobDark { fill: #d18559; }
+.blobLight {
+    fill: var(--color-accent-end); /* #D9AD91 do seu :root */
+    opacity: 0.45;
+}
+
+.blobDark {
+    fill: var(--color-accent-solid); /* #C77D5B do seu :root */
+}
+
 .line {
     fill: none;
-    stroke: #d18559;
+    stroke: var(--color-accent-solid);
     stroke-width: 2;
     stroke-linecap: round;
 }
 
+@keyframes floatTwinkle {
+    0%, 100% {
+        transform: translate(0px, 0px) rotate(0deg) scale(1);
+        opacity: 0.95;
+    }
+    33% {
+        transform: translate(8px, -16px) rotate(22deg) scale(1.18);
+        opacity: 0.5;
+    }
+    66% {
+        transform: translate(-6px, -8px) rotate(-15deg) scale(0.92);
+        opacity: 0.85;
+    }
+}
+
 .sparkle {
     position: absolute;
-    fill: #d18559;
+    fill: var(--color-accent-solid);
+    animation: floatTwinkle 3.5s ease-in-out infinite;
+    will-change: transform, opacity;
 }
 
-.sparkleA { top: 28%; left: 9%; width: 52px; }
-.sparkleB { top: 10%; left: 80%; width: 44px; }
-.sparkleC { top: 69%; left: 87%; width: 52px; }
-.sparkleD { top: 93%; left: 68%; width: 36px; }
-
-.grain {
-    position: absolute;
-    inset: 0;
-    opacity: 0.6;
-    mix-blend-mode: multiply;
-}
+.sparkleA { top: 28%; left: 9%; width: 52px; animation-duration: 3.6s; }
+.sparkleB { top: 10%; left: 80%; width: 44px; animation-duration: 3s; animation-delay: 0.6s; }
+.sparkleC { top: 69%; left: 87%; width: 52px; animation-duration: 4s; animation-delay: 0.3s; }
+.sparkleD { top: 93%; left: 68%; width: 36px; animation-duration: 3.3s; animation-delay: 1s; }
 
 @media (max-width: 640px) {
     .sparkleA, .sparkleC { width: 32px; }

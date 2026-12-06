@@ -49,21 +49,6 @@ function AuthBackground() {
       <Sparkle className={styles.sparkleB} />
       <Sparkle className={styles.sparkleC} />
       <Sparkle className={styles.sparkleD} />
-
-      <svg className={styles.grain} width="100%" height="100%">
-        <filter id="auth-paper-grain">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.8"
-            numOctaves="3"
-            stitchTiles="stitch"
-          />
-          <feColorMatrix
-            values="0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0.35 0"
-          />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#auth-paper-grain)" />
-      </svg>
     </div>
   );
 }
