@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
 import styles from "./Auth.module.css";
+import AuthBackground from "./AuthBackground";
 
 function Register({ onSwitchScreen }) {
   const [name, setName] = useState("");
@@ -47,6 +48,7 @@ function Register({ onSwitchScreen }) {
 
   return (
     <div className={styles.page}>
+      <AuthBackground/>
       <div className={styles.card}>
         <span className={styles.eyebrow}>Seu arquivo visual</span>
         <h1 className={styles.title}>
@@ -116,9 +118,8 @@ function Register({ onSwitchScreen }) {
               Quero entrar
             </span>
           </p>
-
-          {error && <p className={`error ${styles.errorCentered}`}>{error}</p>}
         </form>
+        {error && <p className={styles.error} role="alert">{error}</p>}
       </div>
     </div>
   );

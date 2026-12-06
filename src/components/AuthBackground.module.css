@@ -1,0 +1,50 @@
+.background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.corner {
+    position: absolute;
+    width: min(42vw, 520px);
+    height: auto;
+    overflow: visible;
+}
+
+.topLeft { top: 0; left: 0; }
+.topRight { top: 0; right: 0; transform: scaleX(-1); }
+.bottomRight { bottom: 0; right: 0; transform: scale(-1, -1); }
+.bottomLeft { bottom: 0; left: 0; transform: scaleY(-1); }
+
+.blobLight { fill: #edc3a0; opacity: 0.55; }
+.blobDark { fill: #d18559; }
+.line {
+    fill: none;
+    stroke: #d18559;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.sparkle {
+    position: absolute;
+    fill: #d18559;
+}
+
+.sparkleA { top: 28%; left: 9%; width: 52px; }
+.sparkleB { top: 10%; left: 80%; width: 44px; }
+.sparkleC { top: 69%; left: 87%; width: 52px; }
+.sparkleD { top: 93%; left: 68%; width: 36px; }
+
+.grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.6;
+    mix-blend-mode: multiply;
+}
+
+@media (max-width: 640px) {
+    .sparkleA, .sparkleC { width: 32px; }
+    .sparkleB, .sparkleD { width: 26px; }
+}
