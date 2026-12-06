@@ -4,14 +4,14 @@
   --color-bg: #FAF6F0;
   --color-surface: #FFFFFF;
 
-  --color-text-primary: #2B2530;
-  --color-text-secondary: #8B8894;
+  --color-text-primary: #73574C;
+  --color-text-secondary: #A6A09A;
 
-  --color-accent-solid: #D87FD1;
-  --color-accent-start: #6965CD;
-  --color-accent-end: #81A1C9;
+  --color-accent-solid: #C77D5B;
+  --color-accent-start: #B58D75;
+  --color-accent-end: #D9AD91;
 
-  --color-border: #EAE4DC;
+  --color-border: #E9D8CC;
 
   --spacing-xs: 0.5rem;
   --spacing-sm: 1rem;
@@ -25,6 +25,7 @@
   --font-heading: 'Sora', sans-serif;
   --font-body: 'Inter', sans-serif;
 }
+
 
 body {
   margin: 0;
