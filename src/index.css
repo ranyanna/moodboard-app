@@ -24,12 +24,16 @@
 
   --font-heading: 'Sora', sans-serif;
   --font-body: 'Inter', sans-serif;
+
+  --shadow-warm: 0 6px 18px rgba(150, 90, 60, 0.14);
+  --shadow-warm-lg: 0 14px 34px rgba(150, 90, 60, 0.22);
 }
 
 
 body {
   margin: 0;
-  background-color: var(--color-bg);
+  min-height: 100vh;
+  background: linear-gradient(180deg, #faf3ea 0%, #f6e5d4 100%) fixed;
   color: var(--color-text-primary);
   font-family: var(--font-body);
 }

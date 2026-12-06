@@ -86,6 +86,12 @@
     color: var(--color-text-primary);
 }
 
+.input:focus {
+    outline: none;
+    border-color: var(--color-accent-solid);
+    box-shadow: 0 0 0 3px rgba(199, 125, 91, 0.2);
+}
+
 .actions {
     display: flex;
     justify-content: flex-end;
@@ -102,7 +108,7 @@
 }
 
 .saveButton {
-    background: linear-gradient(90deg, var(--color-accent-start), var(--color-accent-solid), var(--color-accent-end));
+    background: linear-gradient(180deg, #d08a62, #c47a54);
     color: var(--color-surface);
     border: none;
     border-radius: var(--radius-full);

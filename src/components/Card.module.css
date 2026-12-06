@@ -3,14 +3,14 @@
     background-color: var(--color-surface);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--shadow-warm);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     cursor: pointer;
 }
 
 .card:hover {
     transform: scale(1.03);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    box-shadow: var(--shadow-warm-lg);
 }
 
 .image {
@@ -42,7 +42,8 @@
 }
 
 .actionButton {
-    background-color: var(--color-surface);
+    background-color: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 2px 6px rgba(90, 50, 30, 0.18);
     border: none;
     border-radius: var(--radius-full);
     width: 2rem;
