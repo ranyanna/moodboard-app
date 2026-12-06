@@ -22,6 +22,7 @@ import EditItem from "./components/EditItem";
 import styles from "./App.module.css";
 import { useMoodboard } from "./hooks/useMoodboard";
 import { Toaster } from "react-hot-toast";
+import { restrictToParentElement } from "@dnd-kit/modifiers";
 
 function App() {
   const [showLogin, setShowLogin] = useState(true);
@@ -113,6 +114,8 @@ function App() {
               sensors={sensors}
               collisionDetection={closestCenter}
               onDragEnd={handleDragEnd}
+              modifiers={[restrictToParentElement]}
+              autoScroll={false}
             >
               <SortableContext
                 items={images.map((image) => image.id)}
