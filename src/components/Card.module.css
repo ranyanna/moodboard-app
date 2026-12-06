@@ -1,11 +1,17 @@
 .card {
-    position: relative;
+   position: relative;
     background-color: var(--color-surface);
     border-radius: var(--radius-lg);
     overflow: hidden;
     box-shadow: var(--shadow-warm);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    cursor: pointer;
+    transition: box-shadow 0.2s ease;
+    cursor: grab;
+    touch-action: none;
+    will-change: transform;
+}
+
+.card:active {
+    cursor: grabbing;
 }
 
 .card:hover {
