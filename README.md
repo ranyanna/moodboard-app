@@ -1,36 +1,39 @@
-# 🎨 Moodboard App
+# Moodboard App
 
-Um mural de referências visuais interativo onde o usuário pode fazer upload de imagens, editar, excluir e organizar suas inspirações através de uma interface fluida com Drag and Drop.
+Um mural pessoal de inspiração visual, desenvolvido para reunir, organizar e personalizar referências em um só lugar. Cada usuário pode criar seu próprio espaço, adicionar imagens e organizar suas ideias de forma intuitiva.
 
-## 🔗 Deploy
-- **Acesse o projeto:** [https://moodboard-app-mu.vercel.app](https://moodboard-app-mu.vercel.app)
+🇧🇷 **Português** | 🇺🇸 [English](README.en.md)
 
-## 🚀 Tecnologias Utilizadas
-- **React + Vite** (Interface e gerenciamento de estado)
-- **Firebase** (Autenticação e Firestore Database)
-- **Cloudinary** (Upload e hospedagem de imagens)
-- **Dnd-kit** (Lógica de Drag and Drop)
-- **React Hot Toast** (Notificações customizadas)
+## 🔗 Acesse o projeto
+
+- **Aplicação online:** [Moodboard App](https://moodboard-app-mu.vercel.app)
+
+## 🚀 Tecnologias utilizadas
+
+- **React + Vite:** construção da interface e gerenciamento de estado.
+- **Firebase:** autenticação e armazenamento de dados com Firestore.
+- **Cloudinary:** upload e hospedagem de imagens.
+- **Dnd-kit:** implementação do recurso de arrastar e soltar.
+- **React Hot Toast:** notificações e feedback visual.
 
 ## ✨ Funcionalidades
-- Autenticação de usuário (Login e Cadastro).
+
+- Cadastro e login de usuários.
+- Espaço individual para organizar referências visuais.
 - Upload de imagens com título.
-- Grid dinâmico estilo *masonry* (quebra-cabeça).
-- Arrastar e soltar (Drag and Drop) para reordenar as imagens.
-- Edição e exclusão de itens.
-- Layout responsivo com suporte a toque no mobile.
+- Organização das imagens em um grid dinâmico estilo masonry.
+- Reordenação dos itens com Drag and Drop.
+- Edição e exclusão de imagens.
+- Interface responsiva com suporte a dispositivos móveis.
 
-## 🧠 Decisões Técnicas (Destaques)
-Aqui estão algumas soluções implementadas para garantir performance e boa experiência de usuário:
+## 🧠 Decisões técnicas
 
-1. **Separação de Responsabilidades (Custom Hook):**
-   Toda a lógica de manipulação de dados e escuta do banco (Firestore) foi extraída do componente principal para um hook customizado (`useMoodboard`), mantendo os componentes visuais limpos e focados apenas na interface.
+Algumas soluções implementadas durante o desenvolvimento:
 
-2. **Transações em Lote no Banco (writeBatch):**
-   Para salvar a nova ordem das imagens após o Drag and Drop, foi utilizado o `writeBatch` do Firebase. Em vez de fazer uma requisição por imagem alterada, o sistema salva todas as novas posições de uma só vez de forma atômica (tudo ou nada), evitando inconsistências de dados.
+1. **Separação de responsabilidades:** a lógica de manipulação dos dados e a escuta das alterações no Firestore foram organizadas em um hook customizado (`useMoodboard`), mantendo os componentes visuais mais enxutos.
 
-3. **Otimização de Drag and Drop para Mobile:**
-   Foram implementados sensores diferentes para Desktop (`MouseSensor`) e Mobile (`TouchSensor` com delay). O atraso no sensor de toque evita que o usuário arraste um card sem querer enquanto tenta rolar a página no celular, além de bloquear o menu nativo de contexto das imagens.
+2. **Escritas em lote (`writeBatch`):** a reordenação das imagens utiliza o recurso de escrita em lote do Firebase, permitindo salvar as novas posições em uma única operação atômica.
 
-4. **Segurança de Credenciais:**
-   As chaves de API do Firebase e do Cloudinary foram isoladas em variáveis de ambiente (`.env`).
+3. **Drag and Drop para dispositivos móveis:** foram utilizados sensores específicos para desktop (`MouseSensor`) e dispositivos com toque (`TouchSensor` com delay), reduzindo o risco de arrastes acidentais durante a navegação.
+
+4. **Variáveis de ambiente:** as configurações de acesso do Firebase e do Cloudinary são armazenadas em variáveis de ambiente (`.env`).
