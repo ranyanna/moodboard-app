@@ -9,10 +9,24 @@ function NewItem() {
   const [imageFile, setImageFile] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
 
+  function handleFileChange(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      toast.error("Formato inválido. Selecione apenas arquivos de imagem.");
+      e.target.value = "";
+      setImageFile(null);
+      return;
+    }
+
+    setImageFile(file);
+  }
+
   function handleSubmit(e) {
     e.preventDefault();
 
-    if (title === "" || !imageFile) {
+    if (title.trim() === "" || !imageFile) {
       toast.error("Preencha o título e escolha uma imagem antes de adicionar");
       return;
     }
@@ -21,7 +35,10 @@ function NewItem() {
 
     const formData = new FormData();
     formData.append("file", imageFile);
-    formData.append("upload_preset", import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET);
+    formData.append(
+      "upload_preset",
+      import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET,
+    );
 
     const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
 
@@ -29,17 +46,22 @@ function NewItem() {
       method: "POST",
       body: formData,
     })
-      .then((response) => response.json())
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Falha no upload da imagem");
+        }
+        return response.json();
+      })
       .then((data) => {
         return addDoc(collection(db, "moodboards"), {
-          title: title,
+          title: title.trim(),
           imageUrl: data.secure_url,
           userId: auth.currentUser.uid,
           position: Date.now(),
         });
       })
       .then(() => {
-        toast.success("Imagem adicionada ao mural!")
+        toast.success("Imagem adicionada ao mural!");
         setTitle("");
         setImageFile(null);
       })
@@ -66,8 +88,9 @@ function NewItem() {
         <input
           id="fileUpload"
           type="file"
+          accept="image/*"
           className={styles.hiddenInput}
-          onChange={(e) => setImageFile(e.target.files[0])}
+          onChange={handleFileChange}
           disabled={isUploading}
         />
         <label

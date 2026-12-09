@@ -12,11 +12,16 @@ function EditItem({ item, onClose }) {
   function handleSubmit(e) {
     e.preventDefault();
 
+    if (title.trim() === "" || imageUrl.trim() === "") {
+      toast.error("Preencha o título e a URL da imagem antes de salvar.");
+      return;
+    }
+
     setIsUpdating(true);
 
     updateDoc(doc(db, "moodboards", item.id), {
-      title: title,
-      imageUrl: imageUrl,
+      title: title.trim(),
+      imageUrl: imageUrl.trim(),
     })
       .then(() => {
         toast.success("Referência atualizada com sucesso!");
