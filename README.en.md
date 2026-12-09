@@ -8,32 +8,49 @@ A personal visual inspiration board designed to collect, organize, and customize
 
 - **Try the app:** [Moodboard App](https://moodboard-app-mu.vercel.app)
 
-## 🚀 Technologies
-
-- **React + Vite:** interface development and state management.
-- **Firebase:** authentication and data storage with Firestore.
-- **Cloudinary:** image upload and hosting.
-- **Dnd-kit:** Drag and Drop functionality.
-- **React Hot Toast:** notifications and visual feedback.
+## 🚀 Tech Stack
+* **React + Vite:** UI building and state management.
+* **Firebase:** user authentication and data storage with Firestore.
+* **Cloudinary:** image upload and hosting.
+* **Dnd-kit:** drag-and-drop functionality.
+* **React Hot Toast:** notifications and visual feedback.
+* **Cypress & Postman:** End-to-End (E2E) test automation and API integration testing.
 
 ## ✨ Features
-
-- User registration and login.
-- Individual space for organizing visual references.
-- Image uploads with titles.
-- Dynamic masonry-style grid layout.
-- Drag and Drop to rearrange images.
-- Edit and delete images.
-- Responsive interface with mobile device support.
+* User registration and login.
+* Individual workspace to organize visual references.
+* Image upload with custom titles.
+* Dynamic masonry-style grid layout.
+* Item reordering via Drag and Drop.
+* Image editing and deletion.
+* Responsive interface with mobile support.
 
 ## 🧠 Technical Decisions
+Key architectural choices implemented during development:
 
-Some implementation choices made during development:
+* **Separation of concerns:** data manipulation logic and Firestore real-time listeners were isolated into a custom hook (`useMoodboard`), keeping UI components clean.
+* **Batch writes (`writeBatch`):** image reordering uses Firebase batch writes to persist new positions in a single atomic operation.
+* **Mobile-friendly Drag and Drop:** dedicated sensors were configured for desktop (`MouseSensor`) and touch devices (`TouchSensor` with delay), preventing accidental drags while scrolling.
+* **Environment variables:** Firebase and Cloudinary credentials are safely stored in environment variables (`.env`).
 
-1. **Separation of Concerns:** data management logic and Firestore listeners were organized into a custom hook (`useMoodboard`), keeping visual components cleaner and more focused.
+## 🧪 Quality Assurance (QA) & Testing
+Alongside application development, this repository includes a structured Quality Engineering suite covering multiple testing layers:
 
-2. **Batch Writes (`writeBatch`):** image reordering uses Firebase batch writes to save the updated positions in a single atomic operation.
+* **Test Documentation:** Test plans and scenarios written in BDD/Gherkin covering Happy Paths and Negative Testing ([view test cases](./docs-qa/casos-de-teste-auth.md)).
+* **Defect Management:** Structured bug reports identified during exploratory testing, including severity, priority, steps to reproduce, and visual evidence ([view bug reports](./docs-qa/bug-reports.md)).
+* **API Testing:** Postman collection designed to validate the Cloudinary API integration contract, featuring automated JavaScript assertions for success (`200 OK`) and failure (`400 Bad Request`) responses ([view collection](./docs-qa/postman)).
+* **E2E Automation:** End-to-End automated test suite built with Cypress to validate authentication rules directly against the deployed environment ([view test specs](./cypress/e2e/auth.cy.js)).
 
-3. **Mobile Drag and Drop:** separate sensors were implemented for desktop (`MouseSensor`) and touch devices (`TouchSensor` with delay), helping prevent accidental dragging while navigating the page.
-
-4. **Environment Variables:** Firebase and Cloudinary configuration keys are stored in environment variables (`.env`).
+### How to run automated tests locally
+1. Install project dependencies:
+```bash
+npm install
+```
+2. Open the interactive Cypress Test Runner:
+```bash
+npx cypress open
+```
+3. Run tests in headless mode:
+```bash
+npx cypress run
+```
