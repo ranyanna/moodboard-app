@@ -41,3 +41,5 @@ O sistema deveria bloquear o envio de qualquer arquivo que não seja uma imagem.
 ![Evidência do BUG-01 mostrando card com título vazio](./evidencias/bug-01-edicao-vazia.png)
 
 ![Evidência do BUG-02 mostrando card com PDF quebrado](./evidencias/bug-02-upload-pdf-invalido.png)
+
+* Status: Resolvido (Validado em Reteste)
