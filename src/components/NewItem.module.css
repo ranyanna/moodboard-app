@@ -2,10 +2,11 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-sm);
-    background-color: var(--color-surface);
-    box-shadow: var(--shadow-warm);
-    border-radius: 2rem;
+    background-color: #faf1e8;
+    box-shadow: none;
+    border-radius: 1.25rem;
     padding: var(--spacing-md);
+    border: 1px solid #f0e0d0;
 }
 
 .titleInput {
@@ -13,7 +14,7 @@
     max-width: 500px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
-    background-color: var(--color-bg);
+    background-color: var(--color-surface);
     font-family: var(--font-body);
     font-size: 0.80rem;
     color: var(--color-text-primary);
@@ -39,7 +40,7 @@
     padding: var(--spacing-xs);
     font-family: var(--font-body);
     font-size: 0.80rem;
-    background-color: var(--color-bg);
+    background-color: var(--color-surface);
     color: var(--color-text-secondary);
     cursor: pointer;
     white-space: nowrap;
@@ -76,7 +77,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--spacing-sm);
-    margin: 0 var(--spacing-md) var(--spacing-lg);
+    margin: 0 0 var(--spacing-lg);
 }
 
 @media (max-width: 640px) {

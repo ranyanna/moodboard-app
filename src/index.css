@@ -13,6 +13,9 @@
 
   --color-border: #E9D8CC;
 
+  --color-page: #f3e5d8;
+  --color-panel: #fffcf9;
+
   --spacing-xs: 0.5rem;
   --spacing-sm: 1rem;
   --spacing-md: 1.5rem;
@@ -33,9 +36,22 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(180deg, #faf3ea 0%, #f6e5d4 100%) fixed;
+  background-color: #f6e4d3;
   color: var(--color-text-primary);
   font-family: var(--font-body);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60vmax 50vmax at 0% 0%, rgba(209, 133, 89, 0.38), transparent 60%),
+    radial-gradient(55vmax 45vmax at 100% 100%, rgba(209, 133, 89, 0.34), transparent 60%),
+    radial-gradient(50vmax 40vmax at 100% 0%, rgba(237, 195, 160, 0.55), transparent 60%),
+    radial-gradient(50vmax 40vmax at 0% 100%, rgba(237, 195, 160, 0.5), transparent 60%);
 }
 
 .error {
