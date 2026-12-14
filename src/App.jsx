@@ -81,59 +81,66 @@ function App() {
     return null;
   }
 
-  return (
+    return (
     <div>
       <Toaster position="top-center" />
       {user ? (
-        <div>
-          <header className={styles.header}>
-            <div className={styles.brand}>
-              <span className={styles.brandName}>Moodboard</span>
-              <span className={styles.brandTag}>Mural pessoal</span>
+        <div className={styles.page}>
+          <div className={styles.panel}>
+            <header className={styles.header}>
+              <div className={styles.brand}>
+                <span className={styles.brandName}>Moodboard</span>
+                <span className={styles.brandTag}>Mural pessoal</span>
+              </div>
+              <button className={styles.logoutButton} onClick={handleLogout}>
+                Sair
+              </button>
+            </header>
+
+            <div className={styles.content}>
+              <section className={styles.hero}>
+                <h1 className={styles.title}>
+                  Mural de{" "}
+                  <span className={styles.titleAccent}>referências</span>
+                </h1>
+              </section>
+              <NewItem />
+              {isLoadingImages ? (
+                <p className={styles.stateMessage}>Carregando...</p>
+              ) : fetchError ? (
+                <p className="error">{fetchError}</p>
+              ) : images.length === 0 ? (
+                <p className={styles.stateMessage}>
+                  Nenhuma imagem ainda... Adicione a primeira!
+                </p>
+              ) : (
+                <DndContext
+                  sensors={sensors}
+                  collisionDetection={closestCenter}
+                  onDragEnd={handleDragEnd}
+                  modifiers={[restrictToParentElement]}
+                  autoScroll={false}
+                >
+                  <SortableContext
+                    items={images.map((image) => image.id)}
+                    strategy={rectSortingStrategy}
+                  >
+                    <div className={styles.grid}>
+                      {images.map((image) => (
+                        <Card
+                          key={image.id}
+                          item={image}
+                          onDelete={handleDelete}
+                          onEdit={handleEdit}
+                        />
+                      ))}
+                    </div>
+                  </SortableContext>
+                </DndContext>
+              )}
             </div>
-            <button className={styles.logoutButton} onClick={handleLogout}>
-              Sair
-            </button>
-          </header>
-          <section className={styles.hero}>
-            <h1 className={styles.title}>
-              Mural de <span className={styles.titleAccent}>referências</span>
-            </h1>
-          </section>
-          <NewItem />
-          {isLoadingImages ? (
-            <p className={styles.stateMessage}>Carregando...</p>
-          ) : fetchError ? (
-            <p className="error">{fetchError}</p>
-          ) : images.length === 0 ? (
-            <p className={styles.stateMessage}>
-              Nenhuma imagem ainda... Adicione a primeira!
-            </p>
-          ) : (
-            <DndContext
-              sensors={sensors}
-              collisionDetection={closestCenter}
-              onDragEnd={handleDragEnd}
-              modifiers={[restrictToParentElement]}
-              autoScroll={false}
-            >
-              <SortableContext
-                items={images.map((image) => image.id)}
-                strategy={rectSortingStrategy}
-              >
-                <div className={styles.grid}>
-                  {images.map((image) => (
-                    <Card
-                      key={image.id}
-                      item={image}
-                      onDelete={handleDelete}
-                      onEdit={handleEdit}
-                    />
-                  ))}
-                </div>
-              </SortableContext>
-            </DndContext>
-          )}
+          </div>
+
           {editingItem && (
             <EditItem item={editingItem} onClose={() => setEditingItem(null)} />
           )}

@@ -1,10 +1,5 @@
 .card {
-   position: relative;
-    background-color: var(--color-surface);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    box-shadow: var(--shadow-warm);
-    transition: box-shadow 0.2s ease;
+    position: relative;
     cursor: grab;
     touch-action: none;
     will-change: transform;
@@ -15,27 +10,33 @@
 }
 
 .card:hover {
-    transform: scale(1.03);
-    box-shadow: var(--shadow-warm-lg);
+    transform: scale(1.02);
 }
 
 .image {
     width: 100%;
     display: block;
+    border-radius: 1rem;
+    box-shadow:
+        0 4px 14px rgba(150, 90, 60, 0.16),
+        0 0 0 1px rgba(150, 90, 60, 0.08);
     -webkit-touch-callout: none;
     user-select: none;
     -webkit-user-select: none;
 }
 
 .info {
-    padding: var(--spacing-sm);
+    margin-top: 0.5rem;
+    padding: 0.6rem 0.85rem;
+    background-color: #f6efe8;
+    border-radius: 0.75rem;
 }
 
 .title {
-    font-family: var(--font-heading);
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #7a6458;
     margin: 0;
 }
 
