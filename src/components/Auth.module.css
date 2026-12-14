@@ -1,20 +1,24 @@
 .page {
-    position: relative;
-    overflow: hidden;
+    box-sizing: border-box;
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: var(--spacing-lg) var(--spacing-md);
-    background: linear-gradient(160deg, #f7e2cd 0%, #f2d3b8 55%, #edc6a5 100%);
 }
 
 .card {
-    position: relative;
-    z-index: 1;
     width: 100%;
     max-width: 480px;
+    box-sizing: border-box;
+    padding: 3rem 2.5rem;
     text-align: center;
+    background-color: rgba(255, 252, 249, 0.72);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 2rem;
+    box-shadow: 0 20px 60px rgba(150, 90, 60, 0.12);
 }
 
 .eyebrow {
@@ -51,10 +55,6 @@
 }
 
 .form {
-    background-color: #fbf8f5;
-    border-radius: 2rem;
-    box-shadow: 0 24px 60px rgba(150, 90, 60, 0.18);
-    padding: var(--spacing-lg);
     display: flex;
     flex-direction: column;
     gap: var(--spacing-md);
@@ -140,7 +140,7 @@
         font-size: 2rem;
     }
 
-    .form {
-        padding: var(--spacing-md);
+    .card {
+    padding: 2rem 1.25rem;
     }
 }
