@@ -32,8 +32,7 @@ function Register({ onSwitchScreen }) {
     setIsRegistering(true);
 
     createUserWithEmailAndPassword(auth, email, password)
-      .then((userCredential) => {
-        console.log("Account created successfully:", userCredential.user);
+      .then(() => {
         setError("");
       })
       .catch((err) => {
@@ -117,7 +116,11 @@ function Register({ onSwitchScreen }) {
             </span>
           </p>
         </form>
-        {error && <p className={styles.error} role="alert">{error}</p>}
+        {error && (
+          <p className={styles.error} role="alert">
+            {error}
+          </p>
+        )}
       </div>
     </div>
   );
