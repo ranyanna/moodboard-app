@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
-import styles from './Auth.module.css';
-
+import styles from "./Auth.module.css";
 
 function Login({ onSwitchScreen }) {
   const [email, setEmail] = useState("");
@@ -21,8 +20,7 @@ function Login({ onSwitchScreen }) {
     setIsLoggingIn(true);
 
     signInWithEmailAndPassword(auth, email, password)
-      .then((userCredential) => {
-        console.log("Login successful:", userCredential.user);
+      .then(() => {
         setError("");
       })
       .catch((err) => {
@@ -84,7 +82,11 @@ function Login({ onSwitchScreen }) {
             </span>
           </p>
         </form>
-        {error && <p className={styles.error} role="alert">{error}</p>}
+        {error && (
+          <p className={styles.error} role="alert">
+            {error}
+          </p>
+        )}
       </div>
     </div>
   );
