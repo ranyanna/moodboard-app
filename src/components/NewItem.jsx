@@ -4,6 +4,8 @@ import { db, auth } from "../firebase";
 import styles from "./NewItem.module.css";
 import toast from "react-hot-toast";
 
+const MAX_FILE_SIZE_MB = 10;
+
 function NewItem() {
   const [title, setTitle] = useState("");
   const [imageFile, setImageFile] = useState(null);
@@ -20,7 +22,15 @@ function NewItem() {
       return;
     }
 
+    if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
+      toast.error(`A imagem deve ter no máximo ${MAX_FILE_SIZE_MB} MB.`);
+      e.target.value = "";
+      setImageFile(null);
+      return;
+    }
+
     setImageFile(file);
+
   }
 
   function handleSubmit(e) {
