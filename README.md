@@ -1,56 +1,74 @@
 # Moodboard App
 
-Um mural pessoal de inspiração visual, desenvolvido para reunir, organizar e personalizar referências em um só lugar. Cada usuário pode criar seu próprio espaço, adicionar imagens e organizar suas ideias de forma intuitiva.
+Um mural pessoal de inspiração visual, feito para reunir e organizar referências em um só lugar. Cada pessoa tem o próprio espaço, protegido por login, onde pode adicionar imagens, reordená-las arrastando e editar ou excluir o que quiser.
 
 🇧🇷 **Português** | 🇺🇸 [English](README.en.md)
 
 ## 🔗 Acesse o projeto
 
-- **Aplicação online:** [Moodboard App](https://moodboard-app-mu.vercel.app)
-
-## 🚀 Tecnologias utilizadas
-* **React + Vite:** construção da interface e gerenciamento de estado.
-* **Firebase:** autenticação e armazenamento de dados com Firestore.
-* **Cloudinary:** upload e hospedagem de imagens.
-* **Dnd-kit:** implementação do recurso de arrastar e soltar.
-* **React Hot Toast:** notificações e feedback visual.
-* **Cypress & Postman:** automação de testes Ponta a Ponta (E2E) e testes de integração de API.
+- **Aplicação online:** [moodboard-app-mu.vercel.app](https://moodboard-app-mu.vercel.app)
+- Cada usuário só enxerga o próprio mural, então crie uma conta para testar. Basta um e-mail e uma senha de, no mínimo, 8 caracteres.
 
 ## ✨ Funcionalidades
-* Cadastro e login de usuários.
-* Espaço individual para organizar referências visuais.
-* Upload de imagens com título.
-* Organização das imagens em um grid dinâmico estilo masonry.
-* Reordenação dos itens com Drag and Drop.
-* Edição e exclusão de imagens.
-* Interface responsiva com suporte a dispositivos móveis.
+
+- Cadastro, login e logout com e-mail e senha.
+- Mural individual: cada usuário acessa apenas as próprias imagens.
+- Upload de imagens com título.
+- Grid dinâmico estilo masonry, que se adapta à largura da tela.
+- Reordenação por arrastar e soltar, com a ordem mantida ao recarregar.
+- Edição e exclusão de itens.
+- Interface responsiva, com suporte a toque em dispositivos móveis.
+
+## 🚀 Tecnologias
+
+- **React + Vite:** interface e build.
+- **CSS Modules:** estilos isolados por componente.
+- **Firebase:** autenticação e banco de dados em tempo real (Firestore).
+- **Cloudinary:** upload e hospedagem das imagens.
+- **dnd-kit:** arrastar e soltar, com suporte a toque.
+- **React Hot Toast:** notificações de sucesso e erro.
+- **Cypress e Postman:** testes de ponta a ponta e de integração com a API.
+- **Vercel:** hospedagem.
 
 ## 🧠 Decisões técnicas
-Algumas soluções implementadas durante o desenvolvimento:
 
-* **Separação de responsabilidades:** a lógica de manipulação dos dados e a escuta das alterações no Firestore foram organizadas em um hook customizado (`useMoodboard`), mantendo os componentes visuais mais enxutos.
-* **Escritas em lote (`writeBatch`):** a reordenação das imagens utiliza o recurso de escrita em lote do Firebase, permitindo salvar as novas posições em uma única operação atômica.
-* **Drag and Drop para dispositivos móveis:** foram utilizados sensores específicos para desktop (`MouseSensor`) e dispositivos com toque (`TouchSensor` com delay), reduzindo o risco de arrastes acidentais durante a navegação.
-* **Variáveis de ambiente:** as configurações de acesso do Firebase e do Cloudinary são armazenadas em variáveis de ambiente (`.env`).
+- **Lógica de dados separada da interface:** a escuta em tempo real do Firestore, a exclusão e a reordenação ficam no hook customizado `useMoodboard`, deixando os componentes focados em exibir a tela.
+- **Isolamento por usuário no servidor:** cada documento guarda o `userId` do dono, e as regras de segurança do Firestore só permitem ler, editar ou apagar quando ele é o usuário logado. A proteção dos dados não depende só do código do front-end.
+- **Cloudinary no lugar do Firebase Storage:** o Firebase Storage exige um plano pago. O upload direto do navegador para o Cloudinary mantém o projeto em um plano gratuito.
+- **Escrita em lote (`writeBatch`):** ao reordenar, as novas posições de todos os cards são salvas em uma única operação atômica.
+- **Arrastar e soltar no celular:** `MouseSensor` para desktop e `TouchSensor` com atraso para toque, evitando que rolar a tela arraste um card sem querer.
+- **Interface em português, código em inglês:** os textos exibidos são em português, por causa do público-alvo, e o código e os commits seguem em inglês, com [Conventional Commits](https://www.conventionalcommits.org/).
 
-## 🧪 Garantia de Qualidade (QA) & Testes
-Além do desenvolvimento da aplicação, o projeto conta com uma suíte completa de Engenharia de Qualidade cobrindo diferentes camadas de validação:
+## 🔒 Segurança
 
-* **Documentação de Testes:** Plano de testes e cenários escritos em BDD/Gherkin cobrindo fluxos de Caminho Feliz e Testes Negativos ([ver casos de teste](./docs-qa/casos-de-teste-auth.md)).
-* **Gestão de Defeitos:** Relatórios detalhados de bugs identificados em testes exploratórios com classificação de severidade, prioridade, passos para reprodução e evidências visuais ([ver bug reports](./docs-qa/bug-reports.md)).
-* **Testes de API:** Collection do Postman estruturada para validar o contrato de integração com a API do Cloudinary, incluindo asserções automatizadas em JavaScript para cenários de sucesso (`200 OK`) e falha (`400 Bad Request`) ([ver collection](./docs-qa/postman)).
-* **Automação E2E:** Suíte de testes automatizados Ponta a Ponta desenvolvida com Cypress para validar regras de autenticação diretamente no ambiente publicado ([ver scripts](./cypress/e2e/auth.cy.js)).
+- Cada usuário só acessa os próprios dados, garantido pelas regras do Firestore no servidor.
+- Upload restrito a imagens, com validação de tipo e de tamanho (até 10 MB) antes do envio e limite de formatos aceitos no Cloudinary.
+- Cabeçalhos HTTP de segurança configurados na hospedagem.
+- Dependências atualizadas e auditadas com `npm audit`, sem vulnerabilidades conhecidas.
+- Credenciais fora do repositório, em variáveis de ambiente.
+- Senha com no mínimo 8 caracteres.
 
-### Como executar os testes automatizados localmente
-1. Instale as dependências do projeto:
+## 🧪 Garantia de Qualidade (QA) e testes
+
+Além da aplicação, o repositório reúne documentação de testes e automações em diferentes camadas:
+
+- **Plano de testes:** cenários no formato Dado/Quando/Então (BDD), com caminhos felizes e testes negativos ([ver casos de teste](./docs-qa/casos-de-teste-auth.md)).
+- **Gestão de defeitos:** relatórios de bugs encontrados em testes exploratórios, com severidade, prioridade, passos para reproduzir e evidências. Os bugs registrados foram corrigidos e validados em reteste ([ver relatórios](./docs-qa/bug-reports.md)).
+- **Testes de API:** collection do Postman que valida a integração com o Cloudinary, com asserções para sucesso (`200 OK`) e falha (`400 Bad Request`) ([ver collection](./docs-qa/postman)).
+- **Testes E2E:** testes em Cypress que validam regras de login diretamente no ambiente publicado ([ver testes](./cypress/e2e/auth.cy.js)).
+
+Para rodar os testes automatizados:
+
 ```bash
-npm install
+npx cypress open   # interface interativa
+npx cypress run    # modo headless
 ```
-2. Para abrir a interface interativa do Cypress:
-```bash
-npx cypress open
-```
-3. Para rodar os testes em modo headless:
-```bash
-npx cypress run
-```
+
+## ⚠️ Limitação conhecida
+
+Por causa do layout em colunas, o card pode dar um pequeno "salto" visual ao ser solto depois de arrastado. A ordem salva está correta.
+
+## 👩‍💻 Autora
+
+**Ranyanna Ayala**, estudante de Engenharia de Software.
+[GitHub](https://github.com/ranyanna)

@@ -1,56 +1,74 @@
 # Moodboard App
 
-A personal visual inspiration board designed to collect, organize, and customize references in one place. Each user has their own space to add images and arrange ideas through an intuitive interface.
+A personal visual inspiration board built to collect and organize references in one place. Each person gets their own login-protected space where they can add images, reorder them by dragging, and edit or delete whatever they like.
 
 🇧🇷 [Português](README.md) | 🇺🇸 **English**
 
 ## 🔗 Live Demo
 
-- **Try the app:** [Moodboard App](https://moodboard-app-mu.vercel.app)
-
-## 🚀 Tech Stack
-* **React + Vite:** UI building and state management.
-* **Firebase:** user authentication and data storage with Firestore.
-* **Cloudinary:** image upload and hosting.
-* **Dnd-kit:** drag-and-drop functionality.
-* **React Hot Toast:** notifications and visual feedback.
-* **Cypress & Postman:** End-to-End (E2E) test automation and API integration testing.
+- **Try the app:** [moodboard-app-mu.vercel.app](https://moodboard-app-mu.vercel.app)
+- Each user only sees their own board, so create an account to try it out. An email and a password of at least 8 characters are all it takes. The interface is in Portuguese.
 
 ## ✨ Features
-* User registration and login.
-* Individual workspace to organize visual references.
-* Image upload with custom titles.
-* Dynamic masonry-style grid layout.
-* Item reordering via Drag and Drop.
-* Image editing and deletion.
-* Responsive interface with mobile support.
+
+- Sign up, log in, and log out with email and password.
+- Individual board: each user can only access their own images.
+- Image upload with a title.
+- Dynamic masonry grid that adapts to the screen width.
+- Drag-and-drop reordering, with the order kept after a reload.
+- Item editing and deletion.
+- Responsive interface with touch support on mobile devices.
+
+## 🚀 Tech Stack
+
+- **React + Vite:** UI and build.
+- **CSS Modules:** component-scoped styles.
+- **Firebase:** authentication and real-time database (Firestore).
+- **Cloudinary:** image upload and hosting.
+- **dnd-kit:** drag and drop, with touch support.
+- **React Hot Toast:** success and error notifications.
+- **Cypress and Postman:** end-to-end and API integration tests.
+- **Vercel:** hosting.
 
 ## 🧠 Technical Decisions
-Key architectural choices implemented during development:
 
-* **Separation of concerns:** data manipulation logic and Firestore real-time listeners were isolated into a custom hook (`useMoodboard`), keeping UI components clean.
-* **Batch writes (`writeBatch`):** image reordering uses Firebase batch writes to persist new positions in a single atomic operation.
-* **Mobile-friendly Drag and Drop:** dedicated sensors were configured for desktop (`MouseSensor`) and touch devices (`TouchSensor` with delay), preventing accidental drags while scrolling.
-* **Environment variables:** Firebase and Cloudinary credentials are safely stored in environment variables (`.env`).
+- **Data logic separated from the UI:** the Firestore real-time listener, deletion, and reordering live in the custom `useMoodboard` hook, so components stay focused on rendering.
+- **Per-user isolation enforced on the server:** every document stores its owner's `userId`, and the Firestore security rules only allow reading, editing, or deleting when it matches the signed-in user. Data protection doesn't rely on front-end code alone.
+- **Cloudinary instead of Firebase Storage:** Firebase Storage requires a paid plan. Uploading straight from the browser to Cloudinary keeps the project on a free tier.
+- **Batch writes (`writeBatch`):** when reordering, the new positions of all cards are saved in one atomic operation.
+- **Drag and drop on mobile:** `MouseSensor` for desktop and `TouchSensor` with a delay for touch, so scrolling with a finger doesn't drag a card by accident.
+- **Portuguese UI, English code:** the interface text is in Portuguese because of the target audience, while the code and commit messages are in English, following [Conventional Commits](https://www.conventionalcommits.org/).
 
-## 🧪 Quality Assurance (QA) & Testing
-Alongside application development, this repository includes a structured Quality Engineering suite covering multiple testing layers:
+## 🔒 Security
 
-* **Test Documentation:** Test plans and scenarios written in BDD/Gherkin covering Happy Paths and Negative Testing ([view test cases](./docs-qa/casos-de-teste-auth.md)).
-* **Defect Management:** Structured bug reports identified during exploratory testing, including severity, priority, steps to reproduce, and visual evidence ([view bug reports](./docs-qa/bug-reports.md)).
-* **API Testing:** Postman collection designed to validate the Cloudinary API integration contract, featuring automated JavaScript assertions for success (`200 OK`) and failure (`400 Bad Request`) responses ([view collection](./docs-qa/postman)).
-* **E2E Automation:** End-to-End automated test suite built with Cypress to validate authentication rules directly against the deployed environment ([view test specs](./cypress/e2e/auth.cy.js)).
+- Each user can only access their own data, enforced by Firestore rules on the server.
+- Uploads restricted to images, with type and size (up to 10 MB) validation before sending and a limit on accepted formats in Cloudinary.
+- HTTP security headers configured on the hosting.
+- Dependencies updated and audited with `npm audit`, with no known vulnerabilities.
+- Credentials kept out of the repository, in environment variables.
+- Passwords require at least 8 characters.
 
-### How to run automated tests locally
-1. Install project dependencies:
+## 🧪 Quality Assurance (QA) and Testing
+
+Besides the application itself, the repository includes test documentation and automation across several layers:
+
+- **Test plan:** scenarios in Given/When/Then (BDD) format, covering happy paths and negative tests ([view test cases](./docs-qa/casos-de-teste-auth.md)).
+- **Defect management:** bug reports found during exploratory testing, with severity, priority, steps to reproduce, and evidence. The reported bugs were fixed and validated on retest ([view reports](./docs-qa/bug-reports.md)).
+- **API testing:** a Postman collection that validates the Cloudinary integration, with assertions for success (`200 OK`) and failure (`400 Bad Request`) ([view collection](./docs-qa/postman)).
+- **E2E testing:** Cypress tests that validate login rules directly against the deployed environment ([view specs](./cypress/e2e/auth.cy.js)).
+
+To run the automated tests:
+
 ```bash
-npm install
+npx cypress open   # interactive runner
+npx cypress run    # headless mode
 ```
-2. Open the interactive Cypress Test Runner:
-```bash
-npx cypress open
-```
-3. Run tests in headless mode:
-```bash
-npx cypress run
-```
+
+## ⚠️ Known Limitation
+
+Because of the column layout, a card may jump slightly when dropped after being dragged. The saved order is correct.
+
+## 👩‍💻 Author
+
+**Ranyanna Ayala**, Software Engineering student.
+[GitHub](https://github.com/ranyanna)
