@@ -23,6 +23,8 @@
     -webkit-touch-callout: none;
     user-select: none;
     -webkit-user-select: none;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
 }
 
 .info {
@@ -38,6 +40,9 @@
     font-weight: 500;
     color: #7a6458;
     margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .actions {

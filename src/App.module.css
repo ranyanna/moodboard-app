@@ -81,13 +81,9 @@
 }
 
 .grid {
-    columns: 250px;
-    column-gap: var(--spacing-md);
-}
-
-.grid > * {
-    break-inside: avoid;
-    margin-bottom: var(--spacing-md);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--spacing-md);
 }
 
 @media (max-width: 640px) {
@@ -112,6 +108,6 @@
     }
 
     .grid {
-        columns: 140px;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     }
 }
