@@ -14,10 +14,12 @@ import toast from "react-hot-toast";
 const NO_POSITION = Number.MAX_SAFE_INTEGER;
 
 export function useMoodboard(user) {
-    const [images, setImages] = useState([]);
+    const [boardData, setBoardData] = useState({
+        ownerId: null,
+        images: [],
+        error: "",
+    });
     const [editingItem, setEditingItem] = useState(null);
-    const [isLoadingImages, setIsLoadingImages] = useState(true);
-    const [fetchError, setFetchError] = useState("");
 
     useEffect(() => {
         if (!user) return;
@@ -37,20 +39,25 @@ export function useMoodboard(user) {
                 data.sort(
                     (a, b) => (a.position ?? NO_POSITION) - (b.position ?? NO_POSITION),
                 );
-                setImages(data);
-                setIsLoadingImages(false);
+                setBoardData({ ownerId: user.uid, images: data, error: "" });
             },
             (err) => {
                 console.error("Error fetching images:", err.message);
-                setFetchError(
-                    "Não foi possível carregar suas imagens. Tente novamente.",
-                );
-                setIsLoadingImages(false);
+                setBoardData({
+                    ownerId: user.uid,
+                    images: [],
+                    error: "Não foi possível carregar suas imagens. Tente novamente.",
+                });
             },
         );
 
         return () => unsubscribeSnapshot();
     }, [user]);
+
+    const isCurrentUserData = boardData.ownerId === user?.uid;
+    const images = isCurrentUserData ? boardData.images : [];
+    const fetchError = isCurrentUserData ? boardData.error : "";
+    const isLoadingImages = Boolean(user) && !isCurrentUserData;
 
     function handleDelete(id) {
         const confirmed = window.confirm(
@@ -62,7 +69,7 @@ export function useMoodboard(user) {
         }
         deleteDoc(doc(db, "moodboards", id))
             .then(() => {
-                toast.success("Item excluído com sucesso!")
+                toast.success("Item excluído com sucesso!");
             })
             .catch((err) => {
                 console.error("Error deleting item:", err.message);
@@ -75,7 +82,7 @@ export function useMoodboard(user) {
     }
 
     function reorderImages(reorderedImages) {
-        setImages(reorderedImages);
+        setBoardData((previous) => ({ ...previous, images: reorderedImages }));
         const batch = writeBatch(db);
 
         reorderedImages.forEach((image, index) => {
