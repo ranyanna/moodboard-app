@@ -119,7 +119,6 @@ function App() {
                   collisionDetection={closestCenter}
                   onDragEnd={handleDragEnd}
                   modifiers={[restrictToParentElement]}
-                  autoScroll={false}
                 >
                   <SortableContext
                     items={images.map((image) => image.id)}
