@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
 import styles from "./Auth.module.css";
+import { getAuthErrorMessage } from "../utils/getAuthErrorMessage";
 
 function Register({ onSwitchScreen }) {
   const [name, setName] = useState("");
@@ -37,7 +38,7 @@ function Register({ onSwitchScreen }) {
       })
       .catch((err) => {
         console.error("Registration error:", err.message);
-        setError("Erro ao criar conta");
+        setError(getAuthErrorMessage(err, "Erro ao criar conta"));
       })
       .finally(() => {
         setIsRegistering(false);

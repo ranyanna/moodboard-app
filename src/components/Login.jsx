@@ -2,6 +2,7 @@ import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
 import styles from "./Auth.module.css";
+import { getAuthErrorMessage } from "../utils/getAuthErrorMessage";
 
 function Login({ onSwitchScreen }) {
   const [email, setEmail] = useState("");
@@ -25,7 +26,7 @@ function Login({ onSwitchScreen }) {
       })
       .catch((err) => {
         console.error("Login error:", err.message);
-        setError("Email ou senha incorretos.");
+        setError(getAuthErrorMessage(err, "Email ou senha incorretos."));
       })
       .finally(() => {
         setIsLoggingIn(false);
