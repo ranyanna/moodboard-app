@@ -7,9 +7,10 @@ function Card({ item, onDelete, onEdit }) {
     useSortable({ id: item.id });
 
   const style = {
-    transform: CSS.Translate.toString(transform),
-    transition,
-    opacity: isDragging ? 0.5 : 1,
+  transform: CSS.Translate.toString(transform),
+  transition,
+  opacity: isDragging ? 0.9 : 1,
+  zIndex: isDragging ? 1 : "auto",
   };
 
   return (

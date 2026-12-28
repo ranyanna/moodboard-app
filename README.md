@@ -14,7 +14,7 @@ Um mural pessoal de inspiração visual, feito para reunir e organizar referênc
 - Cadastro, login e logout com e-mail e senha.
 - Mural individual: cada usuário acessa apenas as próprias imagens.
 - Upload de imagens com título.
-- Grid dinâmico estilo masonry, que se adapta à largura da tela.
+- Grade uniforme e responsiva, que se adapta à largura da tela e mostra cada imagem inteira.
 - Reordenação por arrastar e soltar, com a ordem mantida ao recarregar.
 - Edição e exclusão de itens.
 - Interface responsiva, com suporte a toque em dispositivos móveis.
@@ -38,6 +38,7 @@ Um mural pessoal de inspiração visual, feito para reunir e organizar referênc
 - **Escrita em lote (`writeBatch`):** ao reordenar, as novas posições de todos os cards são salvas em uma única operação atômica.
 - **Arrastar e soltar no celular:** `MouseSensor` para desktop e `TouchSensor` com atraso para toque, evitando que rolar a tela arraste um card sem querer.
 - **Interface em português, código em inglês:** os textos exibidos são em português, por causa do público-alvo, e o código e os commits seguem em inglês, com [Conventional Commits](https://www.conventionalcommits.org/).
+- **Grade uniforme em vez de masonry:** o masonry em colunas CSS é incompatível com a ordenação por arrastar do dnd-kit (a ordem visual e a ordem da lista não coincidem). A grade uniforme deixa o arrastar fluido, e o object-fit: contain preserva a imagem inteira.
 
 ## 🔒 Segurança
 
@@ -63,10 +64,6 @@ Para rodar os testes automatizados:
 npx cypress open   # interface interativa
 npx cypress run    # modo headless
 ```
-
-## ⚠️ Limitação conhecida
-
-Por causa do layout em colunas, o card pode dar um pequeno "salto" visual ao ser solto depois de arrastado. A ordem salva está correta.
 
 ## 👩‍💻 Autora
 

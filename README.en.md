@@ -14,7 +14,7 @@ A personal visual inspiration board built to collect and organize references in 
 - Sign up, log in, and log out with email and password.
 - Individual board: each user can only access their own images.
 - Image upload with a title.
-- Dynamic masonry grid that adapts to the screen width.
+- Uniform, responsive grid that adapts to the screen width and shows each image in full.
 - Drag-and-drop reordering, with the order kept after a reload.
 - Item editing and deletion.
 - Responsive interface with touch support on mobile devices.
@@ -38,6 +38,7 @@ A personal visual inspiration board built to collect and organize references in 
 - **Batch writes (`writeBatch`):** when reordering, the new positions of all cards are saved in one atomic operation.
 - **Drag and drop on mobile:** `MouseSensor` for desktop and `TouchSensor` with a delay for touch, so scrolling with a finger doesn't drag a card by accident.
 - **Portuguese UI, English code:** the interface text is in Portuguese because of the target audience, while the code and commit messages are in English, following [Conventional Commits](https://www.conventionalcommits.org/).
+- **Uniform grid instead of masonry:** CSS column masonry doesn't match dnd-kit's drag sorting (the visual order and the list order differ). A uniform grid keeps dragging smooth, and object-fit: contain keeps each image fully visible.
 
 ## 🔒 Security
 
@@ -63,10 +64,6 @@ To run the automated tests:
 npx cypress open   # interactive runner
 npx cypress run    # headless mode
 ```
-
-## ⚠️ Known Limitation
-
-Because of the column layout, a card may jump slightly when dropped after being dragged. The saved order is correct.
 
 ## 👩‍💻 Author
 
