@@ -24,7 +24,8 @@
     user-select: none;
     -webkit-user-select: none;
     aspect-ratio: 4 / 5;
-    object-fit: cover;
+    object-fit: contain;
+
 }
 
 .info {
