@@ -1,0 +1,47 @@
+.field {
+    display: block;
+}
+
+.label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+.input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 0.25rem;
+    padding: 0.5rem 0;
+    border: 0;
+    border-bottom: 2px solid var(--color-line-strong);
+    background-color: transparent;
+    font-size: 1.1rem;
+    color: var(--color-ink);
+}
+
+.input::placeholder {
+    color: var(--color-muted);
+    opacity: 0.7;
+}
+
+.input:hover {
+    border-bottom-color: var(--color-ink);
+}
+
+.input:focus {
+    outline: none;
+    border-bottom-color: var(--color-primary);
+}
+
+.input:disabled {
+    opacity: 0.6;
+}
+
+/* browser autofill would paint the field blue: keep it on theme */
+.input:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-ink);
+    box-shadow: 0 0 0 100px var(--color-card) inset;
+}

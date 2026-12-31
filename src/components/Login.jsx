@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
-import styles from "./Auth.module.css";
+import AuthShell from "./AuthShell";
+import Field from "./Field";
+import Button from "./Button";
 import { getAuthErrorMessage } from "../utils/getAuthErrorMessage";
 
 function Login({ onSwitchScreen }) {
@@ -34,62 +36,39 @@ function Login({ onSwitchScreen }) {
   }
 
   return (
-    <div className={styles.page}>
-      <div className={styles.card}>
-        <span className={styles.eyebrow}>Seu arquivo visual</span>
-        <h1 className={styles.title}>
-          Volte ao <span className={styles.titleAccent}>Moodboard</span>
-        </h1>
-        <p className={styles.subtitle}>
-          Entre para continuar organizando as referências que inspiram você.
-        </p>
-
-        <form className={styles.form} onSubmit={handleLogin}>
-          <div className={styles.field}>
-            <label className={styles.label}>Email</label>
-            <input
-              className={styles.input}
-              type="email"
-              placeholder="voce@email.com"
-              value={email}
-              disabled={isLoggingIn}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label}>Senha</label>
-            <input
-              className={styles.input}
-              type="password"
-              placeholder="Digite sua senha"
-              value={password}
-              disabled={isLoggingIn}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </div>
-          <button
-            className={styles.submitButton}
-            type="submit"
-            disabled={isLoggingIn}
-          >
-            {isLoggingIn ? "Entrando..." : "Entrar no Moodboard"}
-            <span>→</span>
-          </button>
-
-          <p className={styles.switchText}>
-            Não tem uma conta?{" "}
-            <span className={styles.switchLink} onClick={onSwitchScreen}>
-              Quero criar conta
-            </span>
-          </p>
-        </form>
-        {error && (
-          <p className={styles.error} role="alert">
-            {error}
-          </p>
-        )}
-      </div>
-    </div>
+    <AuthShell
+      page="nº 01 — entrar"
+      titleTop="Volte ao"
+      lead="Entre para continuar organizando as referências que inspiram você."
+      error={error}
+      switchText="Não tem uma conta?"
+      switchLabel="Quero criar conta"
+      onSwitch={onSwitchScreen}
+      onSubmit={handleLogin}
+    >
+      <Field
+        label="Email"
+        type="email"
+        placeholder="voce@email.com"
+        autoComplete="email"
+        value={email}
+        disabled={isLoggingIn}
+        onChange={(e) => setEmail(e.target.value)}
+      />
+      <Field
+        label="Senha"
+        type="password"
+        placeholder="Digite sua senha"
+        autoComplete="current-password"
+        value={password}
+        disabled={isLoggingIn}
+        onChange={(e) => setPassword(e.target.value)}
+      />
+      <Button type="submit" fullWidth disabled={isLoggingIn}>
+        {isLoggingIn ? "Entrando..." : "Entrar no Moodboard"}
+        <span aria-hidden="true">→</span>
+      </Button>
+    </AuthShell>
   );
 }
 

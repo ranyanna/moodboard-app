@@ -1,0 +1,58 @@
+.images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    width: 100%;
+    max-width: 30rem;
+    margin: 0 auto;
+}
+
+.frame {
+    display: flex;
+    padding: 0.5rem;
+    background-color: var(--color-card);
+    box-shadow: var(--shadow-print);
+}
+
+.slot {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    background-color: var(--color-mat);
+}
+
+.image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.empty {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border: 2px dashed var(--color-line-strong);
+    font-size: 0.9rem;
+    color: var(--color-muted);
+}
+
+.tall {
+    grid-row: 1 / 3;
+    transform: rotate(-3deg);
+}
+
+.top {
+    transform: rotate(2deg);
+}
+
+.bottom {
+    transform: rotate(-1.5deg);
+}
+
+.top .slot,
+.bottom .slot {
+    aspect-ratio: 1 / 1;
+}

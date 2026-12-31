@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
-import styles from "./Auth.module.css";
+import AuthShell from "./AuthShell";
+import Field from "./Field";
+import Button from "./Button";
 import { getAuthErrorMessage } from "../utils/getAuthErrorMessage";
 
 function Register({ onSwitchScreen }) {
@@ -46,84 +48,56 @@ function Register({ onSwitchScreen }) {
   }
 
   return (
-    <div className={styles.page}>
-      <div className={styles.card}>
-        <span className={styles.eyebrow}>Seu arquivo visual</span>
-        <h1 className={styles.title}>
-          Crie seu <span className={styles.titleAccent}>Moodboard</span>
-        </h1>
-        <p className={styles.subtitle}>
-          Comece um espaço só seu para guardar imagens, ideias e referências
-        </p>
-
-        <form className={styles.form} onSubmit={handleRegister}>
-          <div className={styles.field}>
-            <label className={styles.label}>Nome</label>
-            <input
-              className={styles.input}
-              type="text"
-              placeholder="Digite seu nome"
-              value={name}
-              disabled={isRegistering}
-              onChange={(e) => setName(e.target.value)}
-            />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label}>Email</label>
-            <input
-              className={styles.input}
-              type="email"
-              placeholder="voce@email.com"
-              value={email}
-              disabled={isRegistering}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label}>Senha</label>
-            <input
-              className={styles.input}
-              type="password"
-              placeholder="Digite sua senha"
-              value={password}
-              disabled={isRegistering}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label}>Confirmar senha</label>
-            <input
-              className={styles.input}
-              type="password"
-              placeholder="Confirme sua senha"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              disabled={isRegistering}
-            />
-          </div>
-
-          <button
-            className={styles.submitButton}
-            type="submit"
-            disabled={isRegistering}
-          >
-            {isRegistering ? "Criando conta..." : "Cadastrar"}
-          </button>
-
-          <p className={styles.switchText}>
-            Já tem uma conta?{" "}
-            <span className={styles.switchLink} onClick={onSwitchScreen}>
-              Quero entrar
-            </span>
-          </p>
-        </form>
-        {error && (
-          <p className={styles.error} role="alert">
-            {error}
-          </p>
-        )}
-      </div>
-    </div>
+    <AuthShell
+      page="nº 02 — criar conta"
+      titleTop="Crie seu"
+      lead="Comece um espaço só seu para guardar imagens, ideias e referências."
+      error={error}
+      switchText="Já tem uma conta?"
+      switchLabel="Quero entrar"
+      onSwitch={onSwitchScreen}
+      onSubmit={handleRegister}
+    >
+      <Field
+        label="Nome"
+        type="text"
+        placeholder="Digite seu nome"
+        autoComplete="name"
+        value={name}
+        disabled={isRegistering}
+        onChange={(e) => setName(e.target.value)}
+      />
+      <Field
+        label="Email"
+        type="email"
+        placeholder="voce@email.com"
+        autoComplete="email"
+        value={email}
+        disabled={isRegistering}
+        onChange={(e) => setEmail(e.target.value)}
+      />
+      <Field
+        label="Senha"
+        type="password"
+        placeholder="Digite sua senha"
+        autoComplete="new-password"
+        value={password}
+        disabled={isRegistering}
+        onChange={(e) => setPassword(e.target.value)}
+      />
+      <Field
+        label="Confirmar senha"
+        type="password"
+        placeholder="Confirme sua senha"
+        autoComplete="new-password"
+        value={confirmPassword}
+        disabled={isRegistering}
+        onChange={(e) => setConfirmPassword(e.target.value)}
+      />
+      <Button type="submit" fullWidth disabled={isRegistering}>
+        {isRegistering ? "Criando conta..." : "Cadastrar"}
+      </Button>
+    </AuthShell>
   );
 }
 
