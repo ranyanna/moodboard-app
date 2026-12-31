@@ -1,61 +1,57 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&display=swap');
 
 :root {
-  --color-bg: #FAF6F0;
-  --color-surface: #FFFFFF;
+  --color-paper: oklch(93.181% 0.02266 78.162);
+  --color-card: oklch(0.99 0.006 85);
+  --color-mat: oklch(93.382% 0.02735 83.514);
+  --color-ink: oklch(0.27 0.03 45);
+  --color-muted: oklch(0.47 0.03 50);
+  --color-primary: oklch(0.57 0.135 40);
+  --color-primary-contrast: oklch(0.98 0.012 85);
+  --color-ochre: oklch(0.8 0.115 85);
+  --color-danger: oklch(0.5 0.17 27);
+  --color-line: oklch(0.27 0.03 45 / 18%);
+  --color-line-strong: oklch(0.27 0.03 45 / 35%);
 
-  --color-text-primary: #73574C;
-  --color-text-secondary: #A6A09A;
+  --shadow-print: 0 1px 1px oklch(0.27 0.03 45 / 8%), 0 10px 24px -10px oklch(0.27 0.03 45 / 35%);
 
-  --color-accent-solid: #C77D5B;
-  --color-accent-start: #B58D75;
-  --color-accent-end: #D9AD91;
-
-  --color-border: #E9D8CC;
-
-  --color-page: #f3e5d8;
-  --color-panel: #fffcf9;
-
-  --spacing-xs: 0.5rem;
-  --spacing-sm: 1rem;
-  --spacing-md: 1.5rem;
-  --spacing-lg: 2.5rem;
-
-  --radius-sm: 0.75rem;
-  --radius-lg: 1.5rem;
-  --radius-full: 999px;
-
-  --font-heading: 'Sora', sans-serif;
-  --font-body: 'Inter', sans-serif;
-
-  --shadow-warm: 0 6px 18px rgba(150, 90, 60, 0.14);
-  --shadow-warm-lg: 0 14px 34px rgba(150, 90, 60, 0.22);
+  --font-heading: 'Fraunces', Georgia, serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
 }
-
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #f6e4d3;
-  color: var(--color-text-primary);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font-family: inherit;
 }
 
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 50;
   pointer-events: none;
-  background:
-    radial-gradient(60vmax 50vmax at 0% 0%, rgba(209, 133, 89, 0.38), transparent 60%),
-    radial-gradient(55vmax 45vmax at 100% 100%, rgba(209, 133, 89, 0.34), transparent 60%),
-    radial-gradient(50vmax 40vmax at 100% 0%, rgba(237, 195, 160, 0.55), transparent 60%),
-    radial-gradient(50vmax 40vmax at 0% 100%, rgba(237, 195, 160, 0.5), transparent 60%);
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background-color: var(--color-ochre);
+  color: var(--color-ink);
 }
 
 .error {
-  color: #B85C56;
-  font-size: 0.85rem;
-  margin: var(--spacing-sm) 0 0;
+  color: var(--color-danger);
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin: 1rem 0 0;
 }
