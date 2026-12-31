@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { collection, addDoc } from "firebase/firestore";
 import { db, auth } from "../firebase";
+import Button from "./Button";
 import styles from "./NewItem.module.css";
 import toast from "react-hot-toast";
 
@@ -85,8 +86,9 @@ function NewItem() {
   }
 
   return (
-    <div className={styles.formWrapper}>
-      <form className={styles.form} onSubmit={handleSubmit}>
+    <form className={styles.form} onSubmit={handleSubmit}>
+      <label className={styles.field}>
+        <span className={styles.label}>Título</span>
         <input
           className={styles.titleInput}
           type="text"
@@ -95,11 +97,15 @@ function NewItem() {
           onChange={(e) => setTitle(e.target.value)}
           disabled={isUploading}
         />
+      </label>
+
+      <div className={styles.field}>
+        <span className={styles.label}>Imagem</span>
         <input
           id="fileUpload"
           type="file"
           accept="image/*"
-          className={styles.hiddenInput}
+          className={styles.fileInput}
           onChange={handleFileChange}
           disabled={isUploading}
         />
@@ -107,18 +113,19 @@ function NewItem() {
           htmlFor="fileUpload"
           className={`${styles.fileLabel} ${isUploading ? styles.fileLabelDisabled : ""}`}
         >
-          {imageFile ? imageFile.name : "Escolher imagem do dispositivo"}
+          <span aria-hidden="true" className={styles.plus}>
+            +
+          </span>
+          <span className={styles.fileName}>
+            {imageFile ? imageFile.name : "Escolher imagem do dispositivo"}
+          </span>
         </label>
+      </div>
 
-        <button
-          type="submit"
-          className={styles.submitButton}
-          disabled={isUploading}
-        >
-          {isUploading ? "Enviando..." : "Adicionar ao mural"}
-        </button>
-      </form>
-    </div>
+      <Button type="submit" disabled={isUploading}>
+        {isUploading ? "Enviando..." : "Adicionar ao mural"}
+      </Button>
+    </form>
   );
 }
 
