@@ -9,57 +9,56 @@
     cursor: grabbing;
 }
 
-.card:hover {
-    transform: scale(1.02);
-}
-
 .image {
-    width: 100%;
     display: block;
-    border-radius: 1rem;
-    box-shadow:
-        0 4px 14px rgba(150, 90, 60, 0.16),
-        0 0 0 1px rgba(150, 90, 60, 0.08);
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    background-color: var(--color-card);
+    box-shadow: var(--shadow-print);
     -webkit-touch-callout: none;
     user-select: none;
     -webkit-user-select: none;
-    aspect-ratio: 4 / 5;
-    object-fit: contain;
-
-}
-
-.info {
-    margin-top: 0.5rem;
-    padding: 0.6rem 0.85rem;
-    background-color: #f6efe8;
-    border-radius: 0.75rem;
-}
-
-.title {
-    font-family: var(--font-body);
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: #7a6458;
-    margin: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    border: 1px solid var(--color-line);
 }
 
 .actions {
     position: absolute;
-    top: var(--spacing-xs);
-    right: var(--spacing-xs);
+    top: 0.5rem;
+    right: 0.5rem;
     display: flex;
-    gap: var(--spacing-xs);
+    gap: 0.4rem;
 }
 
 .actionButton {
-    background-color: rgba(255, 255, 255, 0.92);
-    box-shadow: 0 2px 6px rgba(90, 50, 30, 0.18);
-    border: none;
-    border-radius: var(--radius-full);
+    display: grid;
+    place-items: center;
     width: 2rem;
     height: 2rem;
+    padding: 0;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 999px;
+    background-color: var(--color-card);
+    color: var(--color-ink);
     cursor: pointer;
+}
+
+.actionButton:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.info {
+    margin-top: 0.5rem;
+    padding: 0 0.25rem;
+}
+
+.title {
+    margin: 0;
+    overflow: hidden;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-muted);
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }

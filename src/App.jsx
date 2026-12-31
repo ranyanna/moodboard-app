@@ -23,6 +23,18 @@ import styles from "./App.module.css";
 import { useMoodboard } from "./hooks/useMoodboard";
 import { Toaster } from "react-hot-toast";
 import { restrictToParentElement } from "@dnd-kit/modifiers";
+import Brand from "./components/Brand";
+
+const TOAST_OPTIONS = {
+  style: {
+    border: "1px solid var(--color-ink)",
+    borderRadius: "0",
+    background: "var(--color-card)",
+    color: "var(--color-ink)",
+    boxShadow: "var(--shadow-print)",
+    fontFamily: "var(--font-body)",
+  },
+};
 
 function App() {
   const [showLogin, setShowLogin] = useState(true);
@@ -42,7 +54,8 @@ function App() {
 
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 8 } }),
-    useSensor(TouchSensor, { activationConstraint: { delay: 250, tolerance: 5 },
+    useSensor(TouchSensor, {
+      activationConstraint: { delay: 250, tolerance: 5 },
     }),
   );
 
@@ -81,30 +94,30 @@ function App() {
     return null;
   }
 
-    return (
+  return (
     <div>
-      <Toaster position="top-center" />
+      <Toaster position="top-center" toastOptions={TOAST_OPTIONS} />
       {user ? (
-        <div className={styles.page}>
-          <div className={styles.panel}>
+        <div className={styles.backdrop}>
+          <div className={styles.page}>
             <header className={styles.header}>
-              <div className={styles.brand}>
-                <span className={styles.brandName}>Moodboard</span>
-                <span className={styles.brandTag}>Mural pessoal</span>
-              </div>
+              <Brand />
               <button className={styles.logoutButton} onClick={handleLogout}>
                 Sair
               </button>
             </header>
 
-            <div className={styles.content}>
+            <main className={styles.main}>
               <section className={styles.hero}>
+                <p className={styles.eyebrow}>Seu arquivo visual</p>
                 <h1 className={styles.title}>
                   Mural de{" "}
                   <span className={styles.titleAccent}>referências</span>
                 </h1>
               </section>
+
               <NewItem />
+
               {isLoadingImages ? (
                 <p className={styles.stateMessage}>Carregando...</p>
               ) : fetchError ? (
@@ -137,12 +150,15 @@ function App() {
                   </SortableContext>
                 </DndContext>
               )}
-            </div>
-          </div>
+            </main>
 
-          {editingItem && (
-            <EditItem item={editingItem} onClose={() => setEditingItem(null)} />
-          )}
+            {editingItem && (
+              <EditItem
+                item={editingItem}
+                onClose={() => setEditingItem(null)}
+              />
+            )}
+          </div>
         </div>
       ) : showLogin ? (
         <Login onSwitchScreen={() => setShowLogin(false)} />
