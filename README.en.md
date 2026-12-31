@@ -16,7 +16,7 @@ A personal visual inspiration board built to collect and organize references in 
 - Image upload with a title.
 - Uniform, responsive grid that adapts to the screen width and shows each image in full.
 - Drag-and-drop reordering, with the order kept after a reload.
-- Item editing and deletion.
+- Editing item titles and deleting items.
 - Responsive interface with touch support on mobile devices.
 
 ## 🚀 Tech Stack
@@ -39,6 +39,7 @@ A personal visual inspiration board built to collect and organize references in 
 - **Drag and drop on mobile:** `MouseSensor` for desktop and `TouchSensor` with a delay for touch, so scrolling with a finger doesn't drag a card by accident.
 - **Portuguese UI, English code:** the interface text is in Portuguese because of the target audience, while the code and commit messages are in English, following [Conventional Commits](https://www.conventionalcommits.org/).
 - **Uniform grid instead of masonry:** CSS column masonry doesn't match dnd-kit's drag sorting (the visual order and the list order differ). A uniform grid keeps dragging smooth, and object-fit: contain keeps each image fully visible.
+- **Optimized image delivery:** the original file stays untouched on Cloudinary, and the app requests a reduced version through the URL itself (800 px max width, with automatic format and quality). Images are also lazy-loaded (`loading="lazy"`). This cuts the downloaded size without changing the stored data.
 
 ## 🔒 Security
 
@@ -64,6 +65,11 @@ To run the automated tests:
 npx cypress open   # interactive runner
 npx cypress run    # headless mode
 ```
+
+## 🎨 Credits
+
+- Login and sign-up photos by [Miriam Przybylo](https://unsplash.com/@miriamprzybylo), [Tracy Anderson](https://unsplash.com/@tracyface3) and [Jack Hamilton](https://unsplash.com/@jacc), via [Unsplash](https://unsplash.com).
+- Visual design based on a prototype generated with Lovable, adapted to JavaScript and CSS Modules with AI assistance.
 
 ## 👩‍💻 Author
 

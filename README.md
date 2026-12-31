@@ -16,7 +16,7 @@ Um mural pessoal de inspiração visual, feito para reunir e organizar referênc
 - Upload de imagens com título.
 - Grade uniforme e responsiva, que se adapta à largura da tela e mostra cada imagem inteira.
 - Reordenação por arrastar e soltar, com a ordem mantida ao recarregar.
-- Edição e exclusão de itens.
+- Edição do título e exclusão de itens.
 - Interface responsiva, com suporte a toque em dispositivos móveis.
 
 ## 🚀 Tecnologias
@@ -39,6 +39,7 @@ Um mural pessoal de inspiração visual, feito para reunir e organizar referênc
 - **Arrastar e soltar no celular:** `MouseSensor` para desktop e `TouchSensor` com atraso para toque, evitando que rolar a tela arraste um card sem querer.
 - **Interface em português, código em inglês:** os textos exibidos são em português, por causa do público-alvo, e o código e os commits seguem em inglês, com [Conventional Commits](https://www.conventionalcommits.org/).
 - **Grade uniforme em vez de masonry:** o masonry em colunas CSS é incompatível com a ordenação por arrastar do dnd-kit (a ordem visual e a ordem da lista não coincidem). A grade uniforme deixa o arrastar fluido, e o object-fit: contain preserva a imagem inteira.
+- **Imagens otimizadas na entrega:** o arquivo original fica intacto no Cloudinary, e o app pede uma versão reduzida pela própria URL (largura máxima de 800 px, com formato e qualidade automáticos). As imagens também carregam sob demanda (`loading="lazy"`). Isso diminui o peso baixado sem alterar os dados salvos.
 
 ## 🔒 Segurança
 
@@ -64,6 +65,11 @@ Para rodar os testes automatizados:
 npx cypress open   # interface interativa
 npx cypress run    # modo headless
 ```
+
+## 🎨 Créditos
+
+- Fotos das telas de login e cadastro por [Miriam Przybylo](https://unsplash.com/@miriamprzybylo), [Tracy Anderson](https://unsplash.com/@tracyface3) e [Jack Hamilton](https://unsplash.com/@jacc), via [Unsplash](https://unsplash.com).
+- Visual baseado em um protótipo gerado no Lovable, adaptado para JavaScript e CSS Modules com apoio de IA.
 
 ## 👩‍💻 Autora
 
