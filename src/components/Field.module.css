@@ -40,7 +40,6 @@
     opacity: 0.6;
 }
 
-/* browser autofill would paint the field blue: keep it on theme */
 .input:-webkit-autofill {
     -webkit-text-fill-color: var(--color-ink);
     box-shadow: 0 0 0 100px var(--color-card) inset;
