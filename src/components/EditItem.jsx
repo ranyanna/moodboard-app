@@ -8,14 +8,13 @@ import toast from "react-hot-toast";
 
 function EditItem({ item, onClose }) {
   const [title, setTitle] = useState(item.title);
-  const [imageUrl, setImageUrl] = useState(item.imageUrl);
   const [isUpdating, setIsUpdating] = useState(false);
 
   function handleSubmit(e) {
     e.preventDefault();
 
-    if (title.trim() === "" || imageUrl.trim() === "") {
-      toast.error("Preencha o título e a URL da imagem antes de salvar.");
+    if (title.trim() === "") {
+      toast.error("Preencha o título antes de salvar.");
       return;
     }
 
@@ -23,7 +22,6 @@ function EditItem({ item, onClose }) {
 
     updateDoc(doc(db, "moodboards", item.id), {
       title: title.trim(),
-      imageUrl: imageUrl.trim(),
     })
       .then(() => {
         toast.success("Referência atualizada com sucesso!");
@@ -40,7 +38,12 @@ function EditItem({ item, onClose }) {
 
   return (
     <div className={styles.overlay}>
-      <div className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="edit-title">
+      <div
+        className={styles.modal}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="edit-title"
+      >
         <div className={styles.modalHeader}>
           <div>
             <span className={styles.eyebrow}>Editar referência</span>
@@ -65,13 +68,6 @@ function EditItem({ item, onClose }) {
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            disabled={isUpdating}
-          />
-          <Field
-            label="URL da imagem"
-            type="text"
-            value={imageUrl}
-            onChange={(e) => setImageUrl(e.target.value)}
             disabled={isUpdating}
           />
 
