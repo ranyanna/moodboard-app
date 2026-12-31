@@ -1,113 +1,109 @@
-.page {
-    box-sizing: border-box;
+.backdrop {
     min-height: 100vh;
-    padding: var(--spacing-lg) var(--spacing-md);
+    padding: 2rem 1rem;
+    box-sizing: border-box;
 }
 
-.panel {
-    max-width: 1400px;
+.page {
+    max-width: 76rem;
     margin: 0 auto;
-    background-color: rgba(255, 252, 249, 0.86);
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    border-radius: 2rem;
-    box-shadow: 0 20px 60px rgba(150, 90, 60, 0.12);
+    background-color: var(--color-card);
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 50px -20px oklch(0.27 0.03 45 / 30%);
+    overflow: hidden;
 }
 
 .header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: var(--spacing-sm) var(--spacing-lg);
-    border-bottom: 1px solid rgba(199, 125, 91, 0.2);
-}
-
-.brand {
-    display: flex;
-    flex-direction: column;
-}
-
-.brandName {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 1.25rem;
-}
-
-.brandTag {
-    font-size: 0.7rem;
-    letter-spacing: 0.2rem;
-    text-transform: uppercase;
-    color: var(--color-text-secondary);
+    justify-content: space-between;
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--color-line);
+    box-sizing: border-box;
 }
 
 .logoutButton {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-full);
-    padding: 0.5rem 1.25rem;
-    font-family: var(--font-body);
+    padding: 0.4rem 1.25rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 999px;
+    background: none;
     font-size: 0.9rem;
-    color: var(--color-text-primary);
+    font-weight: 600;
+    color: var(--color-ink);
     cursor: pointer;
 }
 
-.content {
-    padding: var(--spacing-lg);
+.logoutButton:hover {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+}
+
+.logoutButton:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.main {
+    padding: 2.5rem 1.25rem 5rem;
+    box-sizing: border-box;
 }
 
 .hero {
-    padding: 0;
-    margin-bottom: var(--spacing-md);
+    margin-bottom: 2rem;
+}
+
+.eyebrow {
+    margin: 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--color-muted);
 }
 
 .title {
+    margin: 0.75rem 0 0;
     font-family: var(--font-heading);
     font-size: 2.5rem;
-    font-weight: 700;
-    margin: 0;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
 }
 
 .titleAccent {
-    background: var(--color-accent-solid);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--color-primary);
 }
 
 .stateMessage {
+    padding: 2.5rem 1rem;
     text-align: center;
-    color: var(--color-text-secondary);
-    font-size: 1rem;
-    padding: var(--spacing-lg) var(--spacing-md);
+    color: var(--color-muted);
 }
 
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: var(--spacing-md);
+    gap: 1.5rem;
 }
 
-@media (max-width: 640px) {
-    .page {
-        padding: var(--spacing-sm);
-    }
+@media (min-width: 640px) {
 
-    .panel {
-        border-radius: 1.5rem;
-    }
-
-    .header {
-        padding: var(--spacing-sm) var(--spacing-md);
-    }
-
-    .content {
-        padding: var(--spacing-md);
+    .header,
+    .main {
+        padding-left: 2rem;
+        padding-right: 2rem;
     }
 
     .title {
-        font-size: 2rem;
+        font-size: 3.5rem;
     }
+}
 
+@media (max-width: 640px) {
     .grid {
         grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 1rem;
     }
 }

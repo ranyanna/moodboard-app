@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { doc, updateDoc } from "firebase/firestore";
 import { db } from "../firebase";
+import Field from "./Field";
+import Button from "./Button";
 import styles from "./EditItem.module.css";
 import toast from "react-hot-toast";
 
@@ -38,16 +40,18 @@ function EditItem({ item, onClose }) {
 
   return (
     <div className={styles.overlay}>
-      <div className={styles.modal}>
+      <div className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="edit-title">
         <div className={styles.modalHeader}>
           <div>
             <span className={styles.eyebrow}>Editar referência</span>
-            <h2 className={styles.modalTitle}>
+            <h2 className={styles.modalTitle} id="edit-title">
               Ajustar <span className={styles.modalTitleAccent}>item</span>
             </h2>
           </div>
           <button
+            type="button"
             className={styles.closeButton}
+            aria-label="Fechar"
             onClick={onClose}
             disabled={isUpdating}
           >
@@ -56,27 +60,20 @@ function EditItem({ item, onClose }) {
         </div>
 
         <form onSubmit={handleSubmit} className={styles.form}>
-          <div className={styles.field}>
-            <label className={styles.label}>Título</label>
-            <input
-              className={styles.input}
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              disabled={isUpdating}
-            />
-          </div>
-
-          <div className={styles.field}>
-            <label className={styles.label}>URL da imagem</label>
-            <input
-              className={styles.input}
-              type="text"
-              value={imageUrl}
-              onChange={(e) => setImageUrl(e.target.value)}
-              disabled={isUpdating}
-            />
-          </div>
+          <Field
+            label="Título"
+            type="text"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            disabled={isUpdating}
+          />
+          <Field
+            label="URL da imagem"
+            type="text"
+            value={imageUrl}
+            onChange={(e) => setImageUrl(e.target.value)}
+            disabled={isUpdating}
+          />
 
           <div className={styles.actions}>
             <button
@@ -87,13 +84,9 @@ function EditItem({ item, onClose }) {
             >
               Cancelar
             </button>
-            <button
-              type="submit"
-              className={styles.saveButton}
-              disabled={isUpdating}
-            >
+            <Button type="submit" disabled={isUpdating}>
               {isUpdating ? "Salvando..." : "Salvar alterações"}
-            </button>
+            </Button>
           </div>
         </form>
       </div>
