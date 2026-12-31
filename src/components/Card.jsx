@@ -1,6 +1,7 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import styles from "./Card.module.css";
+import { optimizeImageUrl } from "../utils/optimizeImageUrl";
 
 function Card({ item, onDelete, onEdit }) {
   const {
@@ -29,7 +30,9 @@ function Card({ item, onDelete, onEdit }) {
     >
       <img
         className={styles.image}
-        src={item.imageUrl}
+        src={optimizeImageUrl(item.imageUrl)}
+        loading="lazy"
+        decoding="async"
         alt={item.title}
         draggable={false}
         onContextMenu={(e) => e.preventDefault()}
